@@ -15,29 +15,28 @@ export function ScrollHero() {
     if (!container || !video) return;
 
     let rafId: number;
-    let targetTime = 0;
-    let currentTime = 0;
+    let pending = false;
 
-    const onScroll = () => {
+    const seek = () => {
+      pending = false;
       const rect = container.getBoundingClientRect();
       const scrolled = -rect.top;
       const max = container.offsetHeight - window.innerHeight;
       const progress = Math.max(0, Math.min(1, scrolled / max));
-      targetTime = progress * (video.duration || 0);
+      // All frames are I-frames so seeking is instant — set directly
+      if (video.readyState >= 2) {
+        video.currentTime = progress * video.duration;
+      }
     };
 
-    // Smooth lerp so scrubbing doesn't jank
-    const tick = () => {
-      currentTime += (targetTime - currentTime) * 0.12;
-      if (video.duration && Math.abs(video.currentTime - currentTime) > 0.01) {
-        video.currentTime = currentTime;
+    const onScroll = () => {
+      if (!pending) {
+        pending = true;
+        rafId = requestAnimationFrame(seek);
       }
-      rafId = requestAnimationFrame(tick);
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
-    rafId = requestAnimationFrame(tick);
-
     return () => {
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(rafId);
