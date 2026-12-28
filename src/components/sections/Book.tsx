@@ -25,7 +25,18 @@ export function Book() {
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: send to your booking endpoint (form service, CRM or API route).
+    // No form backend yet, so hand the details to the visitor's email app. Nothing is lost silently.
+    const f = new FormData(e.currentTarget);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const lines = [
+      `Property: ${get("address")}`,
+      `Name: ${get("name")}`,
+      `Email: ${get("email")}`,
+      get("date") && `Launch date: ${get("date")}`,
+      get("bedrooms") && `Bedrooms: ${get("bedrooms")}`,
+      get("shots") && `Workflows: ${get("shots")}`,
+    ].filter(Boolean);
+    window.location.href = `mailto:${brand.email}?subject=${encodeURIComponent(`Tour request: ${get("address")}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
     setSent(true);
   };
 
@@ -61,9 +72,9 @@ export function Book() {
                 exit={{ opacity: 0, y: offset }}
                 transition={transition}
               >
-                <p className="type-h3">Thanks — we’ve got it.</p>
+                <p className="type-h3">Your email is ready to send</p>
                 <p className="type-body mt-3 text-grey">
-                  Your storyboard and quote will arrive within one working day.
+                  We’ve filled in the details in your email app. Press send there and we’ll reply within one working day. If nothing opened, write to {brand.email}.
                 </p>
                 <button type="button" onClick={() => setSent(false)} className={`${buttonSecondary} mt-10 px-5 py-4`}>
                   Commission another tour +

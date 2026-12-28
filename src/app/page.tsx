@@ -1,6 +1,6 @@
 import { Nav } from "@/components/sections/Nav";
-import { ScrollHero } from "@/components/sections/ScrollHero";
 import { Hero } from "@/components/sections/Hero";
+import { WalkTour } from "@/components/sections/WalkTour";
 import { Intro } from "@/components/sections/Intro";
 import { Services } from "@/components/sections/Services";
 import { VideoArchiveGrid } from "@/components/sections/VideoArchiveGrid";
@@ -15,11 +15,11 @@ export default function Home() {
     <>
       <Nav />
       <main>
-        <ScrollHero />
+        <Hero />
+        <WalkTour />
         <Intro />
         <Services />
         <VideoArchiveGrid />
-        <Hero />
         <BeforeAfterSection />
         <Process />
         <Pricing />

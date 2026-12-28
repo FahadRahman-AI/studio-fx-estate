@@ -9,6 +9,7 @@ export const brand = {
 };
 
 export const nav = [
+  { label: "Walk a house", href: "#walk" },
   { label: "Walkthroughs", href: "#work" },
   { label: "Workflows", href: "#services" },
   { label: "Process", href: "#process" },
@@ -36,6 +37,16 @@ export const heroDurationSeconds = 14;
 export const intro = {
   title: "From listing photos to moving tours",
   body: "Send us the photography, renders or floor plans for a property. Our pipeline generates one continuous camera move through it, art-directed shot by shot, so buyers understand the layout before they visit.",
+};
+
+/** Walkable house: opens inside the page on desktop, as its own page on phones. */
+export const walkTour = {
+  title: "Walk it before it is built",
+  body: "This five-bedroom house has not been finished yet. We built it from its floor plan and front rendering, and you can walk through both storeys in your browser. No app, no headset. We make these for off-plan homes, so buyers can explore before there is anything to photograph.",
+  note: "Concept demo. Furniture, finishes, pool and garden are illustrative.",
+  href: "/walkthrough",
+  poster: "/walkthrough/poster.webp",
+  posterAlt: "Front of a modern two-storey house with timber garage doors and a stone entrance",
 };
 
 /** AI pipeline phases for the pinned process timeline under the intro. */
