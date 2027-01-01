@@ -7,10 +7,19 @@ const nextConfig: NextConfig = {
       { source: "/walkthrough", destination: "/walkthrough/index.html" },
       { source: "/waterfront", destination: "/waterfront/index.html" },
       { source: "/bosphorous", destination: "/bosphorous/index.html" },
+      { source: "/villaluna", destination: "/villaluna/index.html" },
     ];
   },
   async headers() {
     return [
+      {
+        source: "/villaluna/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/villaluna/a/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
+      },
       {
         source: "/bosphorous/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
